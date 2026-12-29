@@ -48,7 +48,7 @@ Eine Aufgabe gilt fertig, wenn ihr Ausgangsproblem behoben oder Erkenntnisziel e
 ---
 
 <!-- OLI_20261101_QUEUE -->
-## 📋 Aktuelle Prüfliste – 01.11.2026
+## 📋 Historische Prüfliste – 01.11.2026
 
 **Bestehende Arbeit A/B bleibt maßgeblich.** Diese Liste ergänzt nur die dokumentierte Integrations- und Freigabeprüfung; keine neue historisch unbelegte Originalregel und keine automatische Projekt-C-Freigabe.
 
@@ -60,3 +60,9 @@ Eine Aufgabe gilt fertig, wenn ihr Ausgangsproblem behoben oder Erkenntnisziel e
 
 > [!WARNING]
 > Zahlen sind eine Momentaufnahme. Die vorliegenden 52 Vorrelease-Kriterien weisen 6 PASS, 39 BLOCKED, 4 OPEN und 3 DEFERRED aus; technische Teilerfolge sind keine Spiel- oder Veröffentlichungsfreigabe.
+
+
+## Abgleich GitHub-Status – 29.12.2026
+
+- [x] Dokumentationsbefund: #141 ist technisch gemergt (Integrationscommit `1b098b6f5355d8f5cb53b8f5e35a73c1974148fc`); vor diesem Dokumentations-PR waren laut GitHub null PRs offen. Historische Prüfliste und damalige 52-Kriterien-Matrix sind keine aktuellen Freigaben.
+- [ ] P0 | Fach-, Rechts- und Vorrelease-Status unabhängig vom Merge gegen aktuellen Stand prüfen. Keine Veröffentlichung, keine neue Originalbehauptung, keine automatische Nutzer-Endabnahme. Historische Prüf- und Rechtefragen bleiben erhalten.
