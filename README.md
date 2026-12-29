@@ -4,7 +4,7 @@
 ## 🚀 Einstieg – drei Schritte zum Kopieren
 
 > [!IMPORTANT]
-> **`main` ist die Forschungs- und Planungsbasis, noch kein freigegebenes Spiel.** Die folgenden Befehle holen das Projekt und prüfen die dokumentierten Quellen; sie starten **kein** Oil-Imperium-Spiel.
+> **`main` enthält die Forschungs-/Planungsbasis und eine technisch integrierte Entwicklungsbasis; kein freigegebenes Spiel.** Die folgenden Befehle holen das Projekt und prüfen die dokumentierten Quellen; sie starten **kein** Oil-Imperium-Spiel.
 
 1. **Projekt holen**
    ```bash
@@ -32,8 +32,8 @@
 - **Terminal:** Unter Kubuntu meist **Strg + Alt + T**. Jeden Befehl einzeln einfügen und mit **Enter** bestätigen.
 - **Git fehlt:** Das Projekt als ZIP von GitHub laden, vollständig entpacken und im entpackten Ordner ein Terminal öffnen. Dann nur Schritt 3 ausführen.
 - **Python fehlt:** Der dritte Befehl benötigt Python 3; die Fehlermeldung nicht als erfolgreiche Prüfung werten.
-- **Was gehört hierher?** Forschungsbelege, Quellenstatus, Regeln und technische Planung. Die spielbare Umsetzung **Projekt C** liegt auf getrennten Entwicklungszweigen.
-- **Was ist blockiert?** Eine Veröffentlichung oder Zusammenführung von [Entwurf #141](https://github.com/provoware/PROJEKT_Oli_Imperium/pull/141) ist noch nicht freigegeben. Offene Originalquellen, Medienrechte und Vorrelease-Kriterien dürfen nicht übersprungen werden.
+- **Was gehört hierher?** Forschungsbelege, Quellenstatus, Regeln und technische Planung. Der Entwicklungsbestand von **Projekt C** ist technisch integriert; eine Spiel- oder Veröffentlichungsfreigabe folgt daraus nicht.
+- **Was ist blockiert?** [PR #141](https://github.com/provoware/PROJEKT_Oli_Imperium/pull/141) ist laut GitHub seit 08.12.2026 technisch geschlossen und gemergt. Eine Veröffentlichung ist weiterhin nicht freigegeben. Offene Originalquellen, Medienrechte und Vorrelease-Kriterien dürfen nicht übersprungen werden.
 - **Weitere Prüfung:** `python3 -m unittest discover -s tests -v` ist ein zusätzlicher Projekttest; keine automatische Originalspiel-Abnahme.
 
 > [!WARNING]
@@ -49,11 +49,11 @@
 ![Betrieb](https://img.shields.io/badge/Zielbetrieb-Offline--HTML-059669)
 
 **Repository:** [provoware/PROJEKT_Oli_Imperium](https://github.com/provoware/PROJEKT_Oli_Imperium)  
-**Dokumentationsstand:** 01.11.2026 · **Version:** 3.1 · **Hauptzweig:** `main`  
-**Wissenschaftlicher Status:** Originalreferenz noch nicht verifiziert · **Spielstatus:** technische Entwicklung auf getrennten Entwurfszweigen, keine Gesamtfreigabe.
+**Dokumentationsstand:** 29.12.2026 · **Version:** 3.1 · **Hauptzweig:** `main`  
+**Wissenschaftlicher Status:** Originalreferenz noch nicht verifiziert · **Spielstatus:** technische Integration, keine Gesamtfreigabe.
 
 > [!IMPORTANT]
-> **Forschung, Umsetzung und Freigabe sind drei verschiedene Dinge.** Projekt C wird bereits technisch entwickelt und getestet, ist aber **nicht freigegeben oder in `main` integriert**. Ein historisch originalgetreuer 1:1-Nachbau ist ohne überprüfte C64-Referenz nicht belegt. Grüne Einzeltests bedeuten keine abgeschlossene Gesamtprüfung.
+> **Forschung, Umsetzung und Freigabe sind drei verschiedene Dinge.** Projekt C wird bereits technisch entwickelt und getestet, ist technisch in `main` integriert, aber **nicht freigegeben**. Ein historisch originalgetreuer 1:1-Nachbau ist ohne überprüfte C64-Referenz nicht belegt. Grüne Einzeltests bedeuten keine abgeschlossene Gesamtprüfung.
 
 ## 🧭 Wegweiser
 
@@ -61,7 +61,7 @@
 |---|---|---|
 | 🔵 **Arbeit A – Forschung** | Originalversion, Menüs, Regeln und Belege erforschen | [Forschungsplan](docs/01_FORSCHUNG_A.md) · [Quellenstatus](docs/04_ORIGINAL_QUELLEN.md) |
 | 🟣 **Arbeit B – Technik** | Quellenbasierte Datenmodelle, Architektur und Prüfverfahren | [Architektur](docs/02_ARCHITEKTUR_B.md) · [Übergabe A→B](docs/03_UEBERGABE_A_B.md) |
-| 🟠 **Projekt C – Umsetzung** | Eigenständiger Offline-HTML-Spielzweig; technische Entwürfe und Tests | [Integrationsentwurf #141](https://github.com/provoware/PROJEKT_Oli_Imperium/pull/141) |
+| 🟠 **Projekt C – Umsetzung** | Eigenständiger Offline-HTML-Spielzweig; technische Entwürfe und Tests | [Historischer Integrations-PR #141](https://github.com/provoware/PROJEKT_Oli_Imperium/pull/141) |
 | 🔴 **Freigabe & Risiken** | Offene Pflichtkriterien, Originalnachweise und Rechte vor Veröffentlichung klären | [Prüfregeln](docs/05_TESTS_FORTSCHRITT.md) · [Risiken](docs/07_RISIKEN_RECHTE.md) |
 | 🛠️ **Änderungen** | Vorschläge prüfen, Entwurfsketten auflösen, nur Freigegebenes integrieren | [Offene PRs](https://github.com/provoware/PROJEKT_Oli_Imperium/pulls?q=is%3Aopen) · [PR-Abbau #138](https://github.com/provoware/PROJEKT_Oli_Imperium/issues/138) |
 
@@ -95,7 +95,7 @@ flowchart LR
 Zwei eigenständige, wissenschaftliche Abschlussarbeiten mit gemeinsamer, versionierter Materialbasis:
 - **Arbeit A – Spielkonzeption und C64-Forschung:** Was ist im Original *Oil Imperium* (1989) tatsächlich nachweisbar? Quellen, Bildschirmatlas, Menüwege, Wirtschaft, Minispiele, zeitliche Abläufe und Grenzfälle.
 - **Arbeit B – Softwarekonzeption und Entwicklungsplanung:** Wie werden die von A freigegebenen Funktionen in eine reproduzierbare, wartbare und prüfbare Architektur übersetzt? Arbeit B enthält eigenständige technische Begründungen.
-- **Eigenständiges Projekt C – Umsetzung (aktuell Entwurfsphase):** Offline-HTML-Spielentwicklung wird auf gesonderten Zweigen geprüft; keine vorgezogene Integration oder Veröffentlichung. Eine Deutschland-/PPPOPPI-Adaption bleibt ein klar getrennter Ableger.
+- **Eigenständiges Projekt C – Umsetzung (aktuell Entwurfsphase):** Die technisch integrierte Entwicklungsbasis und etwaige weitere Zweige bleiben von der fachlichen und rechtlichen Veröffentlichung getrennt. Eine Deutschland-/PPPOPPI-Adaption bleibt ein klar getrennter Ableger.
 
 **Verbindlicher Grundsatz:** Das Original bestimmt die Fachregeln. Eine plausible Modellierung ist keine belegte historische Implementierung. Kein behaupteter 1:1-Nachbau ohne Originalvergleich.
 
@@ -136,7 +136,7 @@ Zwei eigenständige, wissenschaftliche Abschlussarbeiten mit gemeinsamer, versio
 | Vollständiges Regelinventar | offen |
 | Historische Screenshotserie aus eigener Originalausführung | offen |
 | Formelle A→B-Übergabe | offen |
-| Projekt C: Offline-HTML-Implementierung | auf Entwicklungszweigen vorhanden; auf `main` nicht freigegeben |
+| Projekt C: Offline-HTML-Implementierung | technisch in `main` integriert; nicht freigegeben |
 | Originaltreue-Prozentwert | nicht messbar ohne verifizierte Testbasis |
 
 **Wichtig:** Das Repository ist öffentlich. Urheberrechtlich geschützte Original-Diskettenabbilder, Codesheets, Scans, Musik und unfreigegebene Hochschulunterlagen nicht einchecken.
