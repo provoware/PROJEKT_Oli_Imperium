@@ -3,8 +3,15 @@ on:
   pull_request:
     paths:
       - 'project-c/pppoppi-imperium/quality_v194/diagnose_native_picker_strategies_v194.py'
+      - 'project-c/pppoppi-imperium/quality_v194/native_filechooser_v194.py'
+      - 'project-c/pppoppi-imperium/quality_v194/test_picker_protocol_ack_v194.py'
       - '.github/workflows/diagnose-native-picker-display-20261101.yml'
   workflow_dispatch:
+    inputs:
+      unacknowledged_control:
+        description: 'Absichtliche Race-Kontrolle ohne ACK (FAIL bleibt FAIL)'
+        type: boolean
+        default: false
 permissions:
   contents: read
 # Preserve independent manual diagnostics; cancel only superseded PR revisions.
@@ -19,7 +26,7 @@ jobs:
       fail-fast: false
       matrix:
         headless: ['1', '0']
-        acknowledged: ['0', '1']
+        acknowledged: ${{ fromJSON(inputs.unacknowledged_control && '["0","1"]' || '["1"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

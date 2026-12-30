@@ -13,7 +13,7 @@ class FileChooserReadinessError(RuntimeError):
     """No user input may be emitted after an unconfirmed preparation."""
 
 
-def prepare_filechooser(page, timeout_seconds=5):
+def prepare_filechooser(page, timeout_seconds=5, *, diagnostic_version_comparison=False):
     """Await the browser ACK before the first Python event subscription.
 
     Playwright's public event registration sends updateSubscription without
@@ -22,7 +22,10 @@ def prepare_filechooser(page, timeout_seconds=5):
     until page.close(), so transient expect_file_chooser listeners cannot toggle
     interception off and recreate the race on subsequent imports.
     """
-    if version("playwright") != VALIDATED_PLAYWRIGHT:
+    # The 1.57 dispatcher/connection was audited for the isolated comparison.
+    # The game-facing helper still rejects it unless the diagnostic opts in.
+    allowed = (VALIDATED_PLAYWRIGHT, "1.57.0") if diagnostic_version_comparison else (VALIDATED_PLAYWRIGHT,)
+    if version("playwright") not in allowed:
         raise FileChooserReadinessError("Nicht gepruefte Playwright-Version")
     if page.is_closed():
         raise FileChooserReadinessError("Dateiauswahl-Seite bereits geschlossen")

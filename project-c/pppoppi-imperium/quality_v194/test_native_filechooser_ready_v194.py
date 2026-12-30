@@ -77,6 +77,16 @@ class ReadinessTests(unittest.TestCase):
             prepare_filechooser(page)
         self.assertEqual(page.send_count, 0)
 
+    def test_157_only_allowed_in_explicit_diagnostic(self, sdk_version):
+        sdk_version.return_value = '1.57.0'
+        page = PageDouble()
+        prepare_filechooser(page, diagnostic_version_comparison=True)
+        self.assertTrue(page.acknowledged)
+        self.assertEqual(page.send_count, 1)
+        sdk_version.return_value = '1.58.0'
+        with self.assertRaises(FileChooserReadinessError):
+            prepare_filechooser(PageDouble(), diagnostic_version_comparison=True)
+
     def test_missing_private_boundary_rejected(self, _version):
         page = PageDouble();page._impl_obj._channel = None
         with self.assertRaises(FileChooserReadinessError):
