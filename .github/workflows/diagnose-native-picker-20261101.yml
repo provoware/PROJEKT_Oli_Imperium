@@ -3,11 +3,22 @@ on:
   pull_request:
     paths:
       - 'project-c/pppoppi-imperium/quality_v194/diagnose_native_picker_strategies_v194.py'
+      - 'project-c/pppoppi-imperium/quality_v194/native_filechooser_v194.py'
+      - 'project-c/pppoppi-imperium/quality_v194/test_picker_protocol_ack_v194.py'
       - 'project-c/pppoppi-imperium/quality_v194/PICKER_CAUSAL_DIAGNOSIS_20261101.md'
       - '.github/workflows/diagnose-native-picker-20261101.yml'
   workflow_dispatch:
+    inputs:
+      unacknowledged_control:
+        description: 'Absichtliche Race-Kontrolle ohne ACK (FAIL bleibt FAIL)'
+        type: boolean
+        default: false
 permissions:
   contents: read
+# Preserve independent manual diagnostics; cancel only superseded PR revisions.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   picker-a-b:
     runs-on: ubuntu-24.04
@@ -22,11 +33,20 @@ jobs:
       - name: Chromium mit echten Systempaketen und Startprobe installieren
         run: bash project-c/pppoppi-imperium/quality_v194/install_chromium_ci.sh
       - name: 24 echte Tastatur-Dateiauswahlen vergleichen (FAIL bleibt FAIL)
-        run: python3 project-c/pppoppi-imperium/quality_v194/diagnose_native_picker_strategies_v194.py
+        env:
+          PPPOPPI_PICKER_ACKNOWLEDGED: ${{ inputs.unacknowledged_control && '0' || '1' }}
+          DEBUG: 'pw:protocol'
+        run: python3 project-c/pppoppi-imperium/quality_v194/diagnose_native_picker_strategies_v194.py 2> native_picker_protocol.log
+      - name: Geordnete ACK- und Picker-Ereignisse prüfen
+        if: always()
+        run: python3 project-c/pppoppi-imperium/quality_v194/diagnose_native_picker_strategies_v194.py --summarize-protocol
       - name: Alle Einzelversuche sichern – auch bei Fehler
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: native-picker-ab-evidence
-          path: native_picker_diagnostic.json
+          path: |
+            native_picker_diagnostic.json
+            native_picker_protocol.log
+            native_picker_causal_summary.json
           if-no-files-found: warn

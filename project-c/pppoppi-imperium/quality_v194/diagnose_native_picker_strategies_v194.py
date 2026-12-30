@@ -83,7 +83,7 @@ def one(pw, root, fixture, method, zoom, repeat):
             "(e) => document.activeElement === e")
         result["documentFocus"] = page.evaluate("document.hasFocus()")
         if ACKNOWLEDGED:
-            prepare_filechooser(page)
+            prepare_filechooser(page, diagnostic_version_comparison=True)
             result["interceptionAcknowledgedBeforeKey"] = True
         try:
             # Only authentic keyboard input; never silently set input files.
@@ -91,6 +91,9 @@ def one(pw, root, fixture, method, zoom, repeat):
                 page.keyboard.press("Enter")
             result["filechooserElementId"] = (
                 event.value.element.get_attribute("id"))
+            expected = "direct" if method == "direct" else "hiddenFile"
+            if result["filechooserElementId"] != expected:
+                raise AssertionError("Falscher nativer Datei-Picker")
             result["result"] = "PASS"
         except PickerTimeout as error:
             result["error"] = "PLAYWRIGHT_FILECHOOSER_TIMEOUT: " + str(error)[:130]
@@ -172,6 +175,23 @@ def write_protocol_summary():
         "failedCases": [r for r in report["cases"] if r["result"] != "PASS"],
         "enterBeforeAck": sum(r["enterBeforeAck"] for r in report["cases"])
     }), flush=True)
+    if report["acknowledgedInterception"]:
+        assert_acknowledged_protocol(report)
+
+
+def assert_acknowledged_protocol(report):
+    """No synchronized attempt may pass without a real ordered CDP event."""
+    if not report["cases"] or report["failed"]:
+        raise ValueError("Bestaetigte Picker-Diagnose fehlgeschlagen")
+    for row in report["cases"]:
+        events = row["events"]
+        required = ("interceptionAck", "keySend", "keyAck", "rawFileChooser")
+        if (row["result"] != "PASS" or row["enterBeforeAck"]
+                or not all(event in events for event in required)
+                or events.index("interceptionAck") >= events.index("keySend")
+                or events.index("keySend") >= events.index("rawFileChooser")
+                or any(event.endswith("Error") for event in events)):
+            raise ValueError("Picker-Protokoll ohne sichere ACK-Reihenfolge: " + str(row))
 
 
 def main():

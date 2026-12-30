@@ -34,6 +34,7 @@
 - **Python fehlt:** Der dritte Befehl benötigt Python 3; die Fehlermeldung nicht als erfolgreiche Prüfung werten.
 - **Was gehört hierher?** Forschungsbelege, Quellenstatus, Regeln und technische Planung. Die spielbare Umsetzung **Projekt C** liegt auf getrennten Entwicklungszweigen.
 - **Was ist blockiert?** Eine Veröffentlichung oder Zusammenführung von [Entwurf #141](https://github.com/provoware/PROJEKT_Oli_Imperium/pull/141) ist noch nicht freigegeben. Offene Originalquellen, Medienrechte und Vorrelease-Kriterien dürfen nicht übersprungen werden.
+- **Browserdiagnose:** [Dateipicker-Prüfung](project-c/pppoppi-imperium/quality_v194/PICKER_CAUSAL_DIAGNOSIS_20261101.md); echte Tastatureingaben nach bestätigter Überwachung. Die manuelle Race-Kontrolle bleibt separat und kann fehlschlagen. Keine Spielfreigabe.
 - **Weitere Prüfung:** `python3 -m unittest discover -s tests -v` ist ein zusätzlicher Projekttest; keine automatische Originalspiel-Abnahme.
 
 > [!WARNING]

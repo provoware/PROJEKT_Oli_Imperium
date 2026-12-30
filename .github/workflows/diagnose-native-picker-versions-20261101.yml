@@ -3,10 +3,21 @@ on:
   pull_request:
     paths:
       - 'project-c/pppoppi-imperium/quality_v194/diagnose_native_picker_strategies_v194.py'
+      - 'project-c/pppoppi-imperium/quality_v194/native_filechooser_v194.py'
+      - 'project-c/pppoppi-imperium/quality_v194/test_picker_protocol_ack_v194.py'
       - '.github/workflows/diagnose-native-picker-versions-20261101.yml'
   workflow_dispatch:
+    inputs:
+      unacknowledged_control:
+        description: 'Absichtliche Race-Kontrolle ohne ACK (FAIL bleibt FAIL)'
+        type: boolean
+        default: false
 permissions:
   contents: read
+# Preserve independent manual diagnostics; cancel only superseded PR revisions.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   compare-picker-versions:
     runs-on: ubuntu-24.04
@@ -41,12 +52,25 @@ jobs:
               b.close()
           print('PASS: CI-Chromium mit Tab-Erweiterungskanal gestartet')
           PY
+      - name: ACK-Grenzen und Negativprotokolle prüfen
+        run: |
+          python3 -m unittest discover -s project-c/pppoppi-imperium/quality_v194 -p 'test_native_filechooser_ready_v194.py' -v
+          python3 -m unittest discover -s project-c/pppoppi-imperium/quality_v194 -p 'test_picker_protocol_ack_v194.py' -v
       - name: Gleiche 24 echten Datei-Picker-Versuche pro Version
-        run: python3 project-c/pppoppi-imperium/quality_v194/diagnose_native_picker_strategies_v194.py
+        env:
+          PPPOPPI_PICKER_ACKNOWLEDGED: ${{ inputs.unacknowledged_control && '0' || '1' }}
+          DEBUG: 'pw:protocol'
+        run: python3 project-c/pppoppi-imperium/quality_v194/diagnose_native_picker_strategies_v194.py 2> native_picker_protocol.log
+      - name: Geordnete ACK- und Picker-Ereignisse prüfen
+        if: always()
+        run: python3 project-c/pppoppi-imperium/quality_v194/diagnose_native_picker_strategies_v194.py --summarize-protocol
       - name: Ungefilterte A/B-Belege aufbewahren
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: picker-playwright-${{ matrix.playwright-version }}
-          path: native_picker_diagnostic.json
+          path: |
+            native_picker_diagnostic.json
+            native_picker_protocol.log
+            native_picker_causal_summary.json
           if-no-files-found: warn
